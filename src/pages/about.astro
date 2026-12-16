@@ -1,0 +1,10 @@
+---
+import M from '../layouts/Main.astro';
+import { places, communities, traditions, hero } from '../data/content.js';
+const all = [...places, ...communities, ...traditions];
+const imgs = [hero, ...all.map(i => i.image).filter(Boolean)];
+---
+<M title="About" ti="ብዛዕባና"><p>Heritage of Tigray aims to document, preserve and promote the region’s heritage in English and Tigrinya. Created by Tesfahun Nigus.</p>
+<h2>Research approach</h2><p>Each entry carries a status: Verified reference, Preliminary, Community validation needed, or Not yet researched. Oral tradition is identified as such.</p>
+<h2>References</h2><ul>{[...new Set(all.map(i => i.source).filter(Boolean))].map(s => <li><a href={s}>{s}</a></li>)}</ul>
+<h2>Image credits (Wikimedia Commons)</h2><ul>{imgs.map(i => <li><a href={i.page}>{i.file}</a></li>)}</ul></M>

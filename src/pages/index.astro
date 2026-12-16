@@ -1,0 +1,11 @@
+---
+import M from '../layouts/Main.astro';
+import L from '../components/List.astro';
+import { hero, places, communities, traditions } from '../data/content.js';
+---
+<M title="Places, people and traditions of Tigray" ti="ቦታታት፣ ህዝብን ባህልን ትግራይ">
+<img class="hero" src={hero.src} alt={hero.alt}><a href={hero.page}>Photo credit and licence</a>
+<p>A bilingual record of Tigray’s historical and living heritage, with sources shown and unfinished research clearly marked.</p>
+<h2>Featured</h2><L items={[places[0], communities[3], traditions[0]]} tools={false}/>
+<h2>Preservation</h2><p>Sites, manuscripts, languages and oral histories last when communities can document and pass them on. Visit respectfully and ask before photographing people.</p>
+<p slot="footer">Tesfahun Nigus, ID UGR/207179/17, Section 1</p></M>

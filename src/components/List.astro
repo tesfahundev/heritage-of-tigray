@@ -1,0 +1,22 @@
+---
+import T from './T.astro';
+import { existsSync } from 'node:fs';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const slug = n => n.toLowerCase().replaceAll(' ', '-');
+const own = n => existsSync(`public/images/${slug(n)}.jpg`) && `${base}images/${slug(n)}.jpg`;
+const { items, tools = true } = Astro.props;
+const cats = [...new Set(items.map(i => i.category))];
+---
+{tools && <div class="tools"><input id="q" type="search" placeholder="Search" aria-label="Search">
+<select id="c" aria-label="Category"><option value="">All categories</option>{cats.map(c => <option>{c}</option>)}</select></div>}
+<div class="grid">{items.map(i => <article data-cat={i.category}>
+ <figure><img src={own(i.name) || i.image?.src || `${base}images/${slug(i.name)}.svg`} alt={own(i.name) || i.image ? i.name : ''} loading="lazy">
+ <figcaption>{own(i.name) ? 'Project photo' : i.image ? <a href={i.image.page}>Photo credit</a> : 'Illustration, not a photo'}</figcaption></figure>
+ <h3><T en={i.name} ti={i.ti}/></h3><p><T en={i.en} ti={i.tiText}/></p>
+ <small>{i.category}. {i.status}. {i.source && <a href={i.source}>Source</a>}</small></article>)}</div>
+<p id="none" hidden>Nothing matches. Try another word or category.</p>
+{tools && <script>
+const q = document.querySelector('#q'), c = document.querySelector('#c');
+const run = () => { let n = 0; document.querySelectorAll('article').forEach(a => { a.hidden = !(a.textContent.toLowerCase().includes(q.value.toLowerCase()) && (!c.value || a.dataset.cat === c.value)); if (!a.hidden) n++; }); document.querySelector('#none').hidden = n > 0; };
+q.oninput = c.onchange = run;
+</script>}

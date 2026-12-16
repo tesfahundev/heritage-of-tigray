@@ -1,0 +1,7 @@
+---
+import M from '../layouts/Main.astro';
+import { places } from '../data/content.js';
+---
+<M title="Explore Tigray" ti="ትግራይ ዳህስስ"><p>Tigray is in northern Ethiopia, with highlands, flat-topped mountains and sandstone cliffs that drop toward the Afar Depression in the east.</p>
+<h2>Find places on the map</h2><ul>{places.map(p => <li><a href={`https://www.openstreetmap.org/search?query=${encodeURIComponent(p.name+', Tigray')}`}>{p.name}</a></li>)}</ul>
+<h2>Visit responsibly</h2><p>Check current safety, access and local rules before travelling. Respect worship, dress modestly and ask permission for photos.</p></M>
